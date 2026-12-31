@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="My Lyrics Library — A personal Hindi song lyrics collection and practice progress tracker."
+    />
+    <title>My Lyrics Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- Header & Dashboard -->
+      <header class="site-header">
+        <div class="header-top">
+          <div class="brand-block">
+            <span class="eyebrow">Personal Hindi Repertoire</span>
+            <h1 class="site-title">My Lyrics Library</h1>
+            <p class="site-subtitle">
+              Curated Hindi classics, ghazals &amp; contemporary favourites — track your practice progress effortlessly.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="resetProgressBtn"
+            class="btn btn-ghost-danger"
+            aria-haspopup="dialog"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            Reset Progress
+          </button>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <section class="dashboard" aria-label="Library progress summary">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-label">Total Songs</span>
+              <strong class="stat-value" id="totalSongsCount">0</strong>
+            </article>
+            <article class="stat-card stat-card-completed">
+              <span class="stat-label">Completed Songs</span>
+              <strong class="stat-value" id="completedSongsCount">0</strong>
+            </article>
+            <article class="stat-card stat-card-pending">
+              <span class="stat-label">Pending Songs</span>
+              <strong class="stat-value" id="pendingSongsCount">0</strong>
+            </article>
+            <article class="stat-card stat-card-accent">
+              <span class="stat-label">Completion</span>
+              <strong class="stat-value" id="completionPercent">0%</strong>
+            </article>
+          </div>
+
+          <div class="progress-panel">
+            <div class="progress-meta">
+              <span class="progress-title">Overall Mastery Progress</span>
+              <span class="progress-fraction" id="progressSummaryText">0 of 0 songs completed</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              id="progressTrack"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <!-- Main Catalogue -->
+      <main class="catalogue-section">
+        <div class="controls-bar" role="region" aria-label="Search, filter and sort songs">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search by song name..."
+              aria-label="Search by song name"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              aria-label="Clear search"
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="controls-right">
+            <div class="filter-group" role="tablist" aria-label="Filter songs by status">
+              <button type="button" class="filter-pill is-active" data-filter="all" role="tab" aria-selected="true">
+                All
+              </button>
+              <button type="button" class="filter-pill" data-filter="completed" role="tab" aria-selected="false">
+                Completed
+              </button>
+              <button type="button" class="filter-pill" data-filter="pending" role="tab" aria-selected="false">
+                Pending
+              </button>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only">Sort songs</label>
+              <select id="sortSelect" class="sort-select" aria-label="Sort songs">
+                <option value="default">Original Order</option>
+                <option value="az">Alphabetical (A &rarr; Z)</option>
+                <option value="za">Alphabetical (Z &rarr; A)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-meta" id="resultsMeta" aria-live="polite"></div>
+
+        <!-- Song Table -->
+        <div class="table-card">
+          <table class="songs-table" aria-label="Song catalogue">
+            <thead>
+              <tr>
+                <th scope="col" class="col-sno">S.No.</th>
+                <th scope="col" class="col-song">Song Name</th>
+                <th scope="col" class="col-artist">Artist</th>
+                <th scope="col" class="col-status">Status</th>
+                <th scope="col" class="col-action">Action</th>
+              </tr>
+            </thead>
+            <tbody id="songTableBody"></tbody>
+          </table>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-title">No matching songs found</p>
+            <p class="empty-subtitle">Try adjusting your search query or status filter.</p>
+            <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Show All Songs</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>Progress is stored locally in this browser via <code>localStorage</code> and persists across page refreshes.</p>
+      </footer>
+    </div>
+
+    <!-- Dedicated Lyrics Viewer Modal -->
+    <div
+      class="modal-backdrop"
+      id="lyricsModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="viewerSongTitle"
+      hidden
+    >
+      <div class="lyrics-modal-card">
+        <header class="viewer-header">
+          <div class="viewer-nav-top">
+            <button type="button" id="viewerBackBtn" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              Back
+            </button>
+
+            <div class="viewer-top-actions">
+              <button type="button" id="viewerCopyBtn" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span id="viewerCopyLabel">Copy Lyrics</span>
+              </button>
+
+              <button type="button" id="viewerToggleStatusBtn" class="btn btn-gold">
+                <span id="viewerToggleStatusLabel">Mark as Done</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewer-title-block">
+            <div class="viewer-badges">
+              <span class="viewer-index-badge" id="viewerSongIndex">#01</span>
+              <span class="status-badge" id="viewerStatusBadge">Pending</span>
+            </div>
+            <h2 class="viewer-title" id="viewerSongTitle">Song Title</h2>
+            <p class="viewer-artist" id="viewerSongArtist">Artist</p>
+          </div>
+        </header>
+
+        <div class="viewer-body" id="viewerBodyScroll">
+          <div class="completion-alert" id="viewerNotice" hidden>
+            <strong>Manual Completion Flagged:</strong> Full lyrics from your original ChatGPT conversation are not yet included for this song. Update its entry in <code>songs.js</code> to display the complete text.
+          </div>
+          <pre class="lyrics-content" id="viewerLyricsText"></pre>
+        </div>
+
+        <footer class="viewer-footer">
+          <button type="button" id="viewerPrevBtn" class="btn btn-nav">
+            <span class="nav-dir">&larr; Previous Song</span>
+            <span class="nav-song-name" id="viewerPrevName"></span>
+          </button>
+          <button type="button" id="viewerNextBtn" class="btn btn-nav btn-nav-right">
+            <span class="nav-dir">Next Song &rarr;</span>
+            <span class="nav-song-name" id="viewerNextName"></span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Reset Progress Confirmation Modal -->
+    <div
+      class="modal-backdrop"
+      id="confirmResetModal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirmResetTitle"
+      aria-describedby="confirmResetDesc"
+      hidden
+    >
+      <div class="confirm-modal-card">
+        <h2 class="confirm-title" id="confirmResetTitle">Reset All Progress?</h2>
+        <p class="confirm-desc" id="confirmResetDesc">
+          This will clear all completed song checkmarks stored in this browser and mark every song as Pending. This action cannot be undone.
+        </p>
+        <div class="confirm-actions">
+          <button type="button" id="cancelResetBtn" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="confirmResetBtn" class="btn btn-danger">Yes, Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="songs.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
