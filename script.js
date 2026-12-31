@@ -239,7 +239,7 @@
       const tdArtist = document.createElement("td");
       const artistSpan = document.createElement("span");
       artistSpan.className = "artist-text";
-      if (song.artist.toLowerCase().includes("to be added")) {
+      if (song.artist === "—" || song.artist.toLowerCase().includes("to be added")) {
         artistSpan.classList.add("is-placeholder");
       }
       artistSpan.textContent = song.artist;
@@ -311,7 +311,7 @@
 
     els.viewerSongIndex.textContent = `#${String(song.id).padStart(2, "0")}`;
     els.viewerSongTitle.textContent = song.title;
-    els.viewerSongArtist.textContent = song.artist;
+    els.viewerSongArtist.textContent = song.artist === "—" ? "Artist not specified in source" : song.artist;
     els.viewerLyricsText.textContent = song.lyrics;
     els.viewerNotice.hidden = !song.needsCompletion;
 
@@ -393,7 +393,8 @@
     const song = SONGS_DATA.find((item) => item.id === state.activeSongId);
     if (!song) return;
 
-    const textToCopy = `${song.title}\n${song.artist}\n\n${song.lyrics}`;
+    const header = song.artist && song.artist !== "—" ? `${song.title}\n${song.artist}` : song.title;
+    const textToCopy = `${header}\n\n${song.lyrics}`;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(textToCopy);
