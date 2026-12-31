@@ -8,6 +8,7 @@
     filter: "all", // "all" | "completed" | "pending"
     sortBy: "default", // "default" | "az" | "za"
     activeSongId: null,
+    isPerformanceMode: false,
     progressMap: {},
     lastFocusedElement: null,
     toastTimer: null
@@ -39,6 +40,8 @@
 
     lyricsModal: document.getElementById("lyricsModal"),
     viewerBackBtn: document.getElementById("viewerBackBtn"),
+    viewerPerformanceBtn: document.getElementById("viewerPerformanceBtn"),
+    viewerPerformanceLabel: document.getElementById("viewerPerformanceLabel"),
     viewerCopyBtn: document.getElementById("viewerCopyBtn"),
     viewerCopyLabel: document.getElementById("viewerCopyLabel"),
     viewerToggleStatusBtn: document.getElementById("viewerToggleStatusBtn"),
@@ -334,6 +337,17 @@
     els.viewerBodyScroll.scrollTop = 0;
   }
 
+  function setPerformanceMode(enabled) {
+    state.isPerformanceMode = Boolean(enabled);
+    els.lyricsModal.classList.toggle("is-performance", state.isPerformanceMode);
+    document.body.classList.toggle("performance-mode", state.isPerformanceMode);
+    els.viewerPerformanceBtn.classList.toggle("is-active", state.isPerformanceMode);
+    els.viewerPerformanceBtn.setAttribute("aria-pressed", String(state.isPerformanceMode));
+    els.viewerPerformanceLabel.textContent = state.isPerformanceMode
+      ? "Exit Performance Mode"
+      : "Performance Mode";
+  }
+
   function openLyricsViewer(songId) {
     state.lastFocusedElement = document.activeElement;
     state.activeSongId = songId;
@@ -345,6 +359,7 @@
 
   function closeLyricsViewer() {
     if (els.lyricsModal.hidden) return;
+    setPerformanceMode(false);
     els.lyricsModal.hidden = true;
     state.activeSongId = null;
     document.body.classList.remove("modal-open");
@@ -491,6 +506,10 @@
     });
 
     els.viewerBackBtn.addEventListener("click", closeLyricsViewer);
+    els.viewerPerformanceBtn.addEventListener("click", () => {
+      setPerformanceMode(!state.isPerformanceMode);
+      els.viewerBodyScroll.focus?.();
+    });
     els.viewerCopyBtn.addEventListener("click", copyActiveLyrics);
 
     els.viewerToggleStatusBtn.addEventListener("click", () => {
@@ -540,7 +559,11 @@
 
       if (!els.lyricsModal.hidden) {
         if (event.key === "Escape") {
-          closeLyricsViewer();
+          if (state.isPerformanceMode) {
+            setPerformanceMode(false);
+          } else {
+            closeLyricsViewer();
+          }
         } else if (event.key === "ArrowLeft" && !els.viewerPrevBtn.disabled) {
           els.viewerPrevBtn.click();
         } else if (event.key === "ArrowRight" && !els.viewerNextBtn.disabled) {

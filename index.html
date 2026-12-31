@@ -176,37 +176,50 @@
     >
       <div class="lyrics-modal-card">
         <header class="viewer-header">
-          <div class="viewer-nav-top">
-            <button type="button" id="viewerBackBtn" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <div class="viewer-header-left">
+            <button type="button" id="viewerBackBtn" class="btn btn-secondary btn-compact">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="19" y1="12" x2="5" y2="12" />
                 <polyline points="12 19 5 12 12 5" />
               </svg>
               Back
             </button>
 
-            <div class="viewer-top-actions">
-              <button type="button" id="viewerCopyBtn" class="btn btn-secondary">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span id="viewerCopyLabel">Copy Lyrics</span>
-              </button>
-
-              <button type="button" id="viewerToggleStatusBtn" class="btn btn-gold">
-                <span id="viewerToggleStatusLabel">Mark as Done</span>
-              </button>
+            <div class="viewer-title-inline">
+              <span class="viewer-index-badge" id="viewerSongIndex">#01</span>
+              <h2 class="viewer-title" id="viewerSongTitle">Song Title</h2>
+              <span class="viewer-artist" id="viewerSongArtist">Artist</span>
+              <span class="status-badge" id="viewerStatusBadge">Pending</span>
             </div>
           </div>
 
-          <div class="viewer-title-block">
-            <div class="viewer-badges">
-              <span class="viewer-index-badge" id="viewerSongIndex">#01</span>
-              <span class="status-badge" id="viewerStatusBadge">Pending</span>
-            </div>
-            <h2 class="viewer-title" id="viewerSongTitle">Song Title</h2>
-            <p class="viewer-artist" id="viewerSongArtist">Artist</p>
+          <div class="viewer-top-actions">
+            <button
+              type="button"
+              id="viewerPerformanceBtn"
+              class="btn btn-performance btn-compact"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              <span id="viewerPerformanceLabel">Performance Mode</span>
+            </button>
+
+            <button type="button" id="viewerCopyBtn" class="btn btn-secondary btn-compact">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="viewerCopyLabel">Copy Lyrics</span>
+            </button>
+
+            <button type="button" id="viewerToggleStatusBtn" class="btn btn-gold btn-compact">
+              <span id="viewerToggleStatusLabel">Mark as Done</span>
+            </button>
           </div>
         </header>
 
@@ -219,12 +232,12 @@
 
         <footer class="viewer-footer">
           <button type="button" id="viewerPrevBtn" class="btn btn-nav">
-            <span class="nav-dir">&larr; Previous Song</span>
+            <span class="nav-dir">&larr; Prev</span>
             <span class="nav-song-name" id="viewerPrevName"></span>
           </button>
           <button type="button" id="viewerNextBtn" class="btn btn-nav btn-nav-right">
-            <span class="nav-dir">Next Song &rarr;</span>
             <span class="nav-song-name" id="viewerNextName"></span>
+            <span class="nav-dir">Next &rarr;</span>
           </button>
         </footer>
       </div>
